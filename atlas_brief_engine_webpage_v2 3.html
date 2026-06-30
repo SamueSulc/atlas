@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Atlas CRM Brief Engine</title><style>
+:root{--white:#fff;--navy:#071B3A;--blue:#2563EB;--cyan:#06B6D4;--green:#10B981;--ink:#0A1F44;--muted:#5B6B86;--soft:#F5F8FC;--soft2:#EEF4FB;--line:#E4EAF2;--shadow:0 18px 50px rgba(7,27,58,.08);--shadow2:0 30px 90px rgba(7,27,58,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1180px,calc(100% - 44px));margin:0 auto}
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-weight:900}
+.logo small{color:var(--muted);font-weight:600;margin-left:4px}
+.nav-links{display:flex;gap:22px;color:var(--muted);font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{height:40px;padding:0 15px;border-radius:999px;background:var(--navy);color:#fff;display:flex;align-items:center;font-weight:700;font-size:14px}
+.hero{position:relative;overflow:hidden;padding:92px 0 74px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 10%,rgba(37,99,235,.13),transparent 32%),radial-gradient(circle at 18% 36%,rgba(6,182,212,.10),transparent 25%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:58px;align-items:center}
+h1{font-size:clamp(64px,9vw,120px);line-height:.91;letter-spacing:-.065em;margin:0 0 18px;color:var(--navy)}
+.hero-lede{font-size:clamp(22px,2.5vw,34px);line-height:1.12;letter-spacing:-.035em;font-weight:800;margin:0 0 16px}
+.hero-copy{font-size:18px;color:var(--muted);max-width:640px;margin:0 0 28px}
+.actions,.trust-line{display:flex;gap:12px;flex-wrap:wrap}
+.btn{height:48px;padding:0 20px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;border:1px solid transparent}
+.btn.primary{background:var(--navy);color:#fff;box-shadow:0 18px 40px rgba(7,27,58,.18)}
+.btn.secondary{background:#fff;color:var(--navy);border-color:var(--line)}
+.trust-line{margin-top:22px;color:var(--muted);font-size:14px}
+.trust-line b{color:var(--ink)}
+.mini-card{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow2);padding:20px}
+.browser-bar{height:38px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;margin:-2px -2px 18px;padding:0 4px}
+.dot{width:10px;height:10px;border-radius:50%;background:#D7DEE9}
+.url{margin-left:8px;background:var(--soft);color:var(--muted);height:24px;border-radius:999px;display:flex;align-items:center;padding:0 12px;font-size:12px;flex:1}
+.hero-chat{display:grid;gap:12px}
+.bubble{padding:13px 14px;border-radius:16px;font-size:14px}
+.bubble.user{background:var(--navy);color:#fff;margin-left:42px;border-top-right-radius:5px}
+.bubble.atlas{background:var(--soft2);color:var(--ink);margin-right:42px;border-top-left-radius:5px;border:1px solid #D8E7F8}
+.output{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.output-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.valid{font-size:12px;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:4px 9px;border-radius:999px;font-weight:800}
+.check{display:flex;gap:8px;color:var(--muted);font-size:13px;margin:8px 0}
+.check b{color:var(--ink)}
+.tick{width:17px;height:17px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:900;flex:none;margin-top:1px}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;gap:34px;align-items:end;margin-bottom:30px}
+.kicker{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,50px);line-height:1.03;letter-spacing:-.045em;margin:0;color:var(--navy)}
+.section-head p{color:var(--muted);font-size:17px;max-width:470px;margin:0 0 4px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.icon{width:42px;height:42px;border-radius:15px;background:var(--soft2);color:var(--navy);display:grid;place-items:center;font-weight:900;margin-bottom:18px}
+.card h3{font-size:21px;letter-spacing:-.025em;margin:0 0 7px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.card.blue{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.blue h3,.card.blue p{color:#fff}
+.card.blue .icon{background:rgba(255,255,255,.14);color:#fff}
+.tag{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--soft2);color:var(--blue);border:1px solid var(--line);letter-spacing:.04em;text-transform:uppercase}
+.how{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.step-num{color:var(--blue);font-weight:900;font-size:13px;margin-bottom:18px}
+.step h3{margin:0 0 6px;font-size:19px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+.preview{background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.chat-card{background:#fff;border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow2);overflow:hidden}
+.chat-top{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.chat-title{display:flex;gap:10px;align-items:center;font-weight:900}
+.avatar-a{width:34px;height:34px;border-radius:12px;background:var(--cyan);color:#fff;display:grid;place-items:center;font-weight:900}
+.status{color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+.green-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(16,185,129,.12)}
+.chat-body{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.chat-stream{display:grid;gap:14px}
+.msg{display:flex;gap:10px;align-items:flex-end}
+.msg.right{flex-direction:row-reverse}
+.face{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;flex:none}
+.face.m{background:var(--navy);color:#fff}
+.face.a{background:var(--cyan);color:#fff}
+.msg-bubble{max-width:430px;border:1px solid var(--line);padding:12px 14px;border-radius:15px;font-size:14.5px;background:#fff}
+.msg.right .msg-bubble{background:var(--navy);color:#fff;border-color:var(--navy);border-top-right-radius:5px}
+.msg.left .msg-bubble{background:var(--soft2);border-color:#D7E8F7;border-top-left-radius:5px}
+.speaker{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.msg.right .speaker{text-align:right}
+.brief-panel{background:var(--navy);color:#fff;border-radius:22px;padding:22px;align-self:start;position:sticky;top:90px}
+.brief-panel h3{font-size:24px;letter-spacing:-.03em;margin:0 0 6px}
+.brief-panel p{color:#C9D6E8;margin:0 0 18px}
+.brief-list{display:grid;gap:12px}
+.brief-item{display:flex;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10)}
+.brief-item .tick{background:#fff;color:var(--navy)}
+.brief-item div:last-child{font-size:14px;color:#EAF1FB}
+.brief-item b{display:block;color:#fff;margin-bottom:2px}
+.brief-note{margin-top:16px;background:rgba(6,182,212,.14);border:1px solid rgba(6,182,212,.35);border-radius:14px;padding:12px;color:#EAFBFF;font-size:13px;font-weight:700}
+.human-grid{display:grid;grid-template-columns:1fr .9fr;gap:18px;align-items:center}
+.human-box{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:30px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px;color:var(--navy)}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.tl span{width:30px;height:30px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;margin-bottom:12px}
+.tl h3{font-size:16px;margin:0 0 5px}
+.tl p{font-size:13px;color:var(--muted);margin:0}
+.final{padding:78px 0}
+.final-box{background:var(--navy);color:#fff;border-radius:32px;padding:46px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;box-shadow:var(--shadow2)}
+.final h2{color:#fff}
+.final p{color:#C9D6E8;margin:12px 0 0;font-size:17px;max-width:720px}
+.final .btn{background:#fff;color:var(--navy)}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:980px){.hero-grid,.chat-body,.human-grid,.final-box{grid-template-columns:1fr}.cards,.steps,.timeline{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.nav-links{display:none}.hero{padding:70px 0 50px}.brief-panel{position:relative;top:auto}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1180px)}.nav-cta{display:none}h1{font-size:64px}.hero-lede{font-size:22px}.chat-body{padding:16px}.final-box{padding:28px}.bubble.user{margin-left:12px}.bubble.atlas{margin-right:12px}}
+</style></head><body>
+<header class="nav"><div class="wrap nav-inner"><a class="logo" href="#top"><span class="logo-mark">A</span><span>Atlas <small>Brief Engine</small></span></a><nav class="nav-links"><a href="#why">Why</a><a href="#preview">Preview</a><a href="#p4">P4 pilot</a><a href="#next">Next steps</a><a href="#future">Future</a></nav><a class="nav-cta" href="https://m365.cloud.microsoft/chat/?titleId=T_b9205cd4-3a7c-7462-895e-100543135098&source=embedded-builder" target="_blank" rel="noopener noreferrer">Open Atlas</a></div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-grid"><div><h1>Atlas</h1><p class="hero-lede">A better way to brief your CRM campaigns</p><p class="hero-copy">Atlas helps you turn a campaign idea into a clear, structured, CRM ready brief. No hunting for old PowerPoint templates. No guessing what CRM needs.</p><div class="actions"><a class="btn primary" href="#preview">Watch the flow</a><a class="btn secondary" href="#p4">Why we chose P4</a></div><div class="trust-line"><span><b>Less chasing.</b> More clarity for you.</span><span><b>Less rework.</b> Faster handover.</span><span><b>Your input.</b> AI assisted structure.</span></div></div><div class="mini-card"><div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">atlas.crm/brief</span></div><div class="hero-chat"><div class="bubble atlas"><b>Atlas:</b> What is the main objective of this campaign?</div><div class="bubble user"><b>You:</b> Drive trial for a new P4 product launch.</div><div class="bubble atlas"><b>Atlas:</b> Great. Who should receive it, and what channels should we use?</div><div class="output"><div class="output-head"><b>Brief readiness</b><span class="valid">Validated</span></div><div class="check"><span class="tick">&#10003;</span><span><b>Objective</b> captured</span></div><div class="check"><span class="tick">&#10003;</span><span><b>Audience</b> defined</span></div><div class="check"><span class="tick">&#10003;</span><span><b>CRM</b> ready for review</span></div></div></div></div></div></section>
+<section id="why"><div class="wrap"><div class="section-head"><div><div class="kicker">Why change</div><h2>Briefing should not feel like decoding</h2></div><p>Today, campaign details often get lost in different decks and formats. Atlas helps you get everything into one clear flow from the start.</p></div><div class="cards"><article class="card"><div class="icon">01</div><h3>Old templates slow you down</h3><p>Different decks, different logic, different levels of detail.</p></article><article class="card"><div class="icon">02</div><h3>Missing details create rework</h3><p>Follow up questions come too late, usually during copy or approval.</p></article><article class="card"><div class="icon">03</div><h3>Good CRM needs good input</h3><p>Better input means faster CRM execution and fewer assumptions.</p></article></div></div></section>
+<section class="how"><div class="wrap"><div class="section-head"><div><div class="kicker">What Atlas does</div><h2>Atlas guides you from idea to brief</h2></div><p>No empty slides. No guesswork. Just the right questions at the right time.</p></div><div class="steps"><div class="step"><div class="step-num">01</div><h3>Understands your ask</h3><p>Campaign goal, business context and intent.</p></div><div class="step"><div class="step-num">02</div><h3>Asks follow ups</h3><p>Audience, channel, timing, offer, claims and guardrails.</p></div><div class="step"><div class="step-num">03</div><h3>Checks completeness</h3><p>Flags gaps before execution starts.</p></div><div class="step"><div class="step-num">04</div><h3>Creates the brief</h3><p>One clear structure ready for CRM review.</p></div></div></div></section>
+<section id="preview" class="preview"><div class="wrap"><div class="section-head"><div><div class="kicker">Product experience</div><h2>What you would actually see</h2></div><p>A simple conversation. A clean output. No PowerPoint hunting.</p></div><div class="chat-card"><div class="chat-top"><div class="chat-title"><span class="avatar-a">A</span><span>Atlas briefing session</span></div><div class="status"><span class="green-dot"></span> Human in the loop</div></div><div class="chat-body"><div class="chat-stream">
+<div class="msg left"><span class="face a">A</span><div><div class="speaker">Atlas</div><div class="msg-bubble">Hi. I&rsquo;ll help you create a CRM ready brief. What is this campaign about?</div></div></div>
+<div class="msg right"><span class="face m">Y</span><div><div class="speaker">You</div><div class="msg-bubble">New P4 product launch. We want to drive trial.</div></div></div>
+<div class="msg left"><span class="face a">A</span><div><div class="speaker">Atlas</div><div class="msg-bubble">Who is the target audience?</div></div></div>
+<div class="msg right"><span class="face m">Y</span><div><div class="speaker">You</div><div class="msg-bubble">Existing users first. Trialists as a secondary audience.</div></div></div>
+<div class="msg left"><span class="face a">A</span><div><div class="speaker">Atlas</div><div class="msg-bubble">Which channels should CRM use?</div></div></div>
+<div class="msg right"><span class="face m">Y</span><div><div class="speaker">You</div><div class="msg-bubble">Email as primary. Viber where users are opted in.</div></div></div>
+<div class="msg left"><span class="face a">A</span><div><div class="speaker">Atlas</div><div class="msg-bubble">Any offer, mandatory claims or legal guardrails?</div></div></div>
+<div class="msg right"><span class="face m">Y</span><div><div class="speaker">You</div><div class="msg-bubble">No offer. Use standard product claims and legal wording.</div></div></div>
+<div class="msg left"><span class="face a">A</span><div><div class="speaker">Atlas</div><div class="msg-bubble">Thanks. Your structured brief is ready for CRM review.</div></div></div>
+</div>
+<aside class="brief-panel"><h3>Brief generated</h3><p>Atlas turns the conversation into one consistent CRM input.</p><div class="brief-list">
+<div class="brief-item"><span class="tick">&#10003;</span><div><b>Objective</b>Drive trial for P4 launch</div></div>
+<div class="brief-item"><span class="tick">&#10003;</span><div><b>Audience</b>Existing users plus trialists</div></div>
+<div class="brief-item"><span class="tick">&#10003;</span><div><b>Channels</b>Email primary, Viber secondary</div></div>
+<div class="brief-item"><span class="tick">&#10003;</span><div><b>Guardrails</b>Standard product claims and legal wording</div></div>
+<div class="brief-item"><span class="tick">&#10003;</span><div><b>Status</b>Ready for CRM review</div></div>
+</div><div class="brief-note">Atlas prepares the brief. You and CRM still own the final decision.</div></aside></div></div></div></section>
+<section><div class="wrap human-grid"><div><div class="kicker">Important</div><h2>Atlas helps, people decide</h2></div><div class="human-box"><div class="pills"><span class="pill">You own the priorities</span><span class="pill">CRM reviews the output</span><span class="pill">Legal remains mandatory</span><span class="pill">Final approval stays human</span></div></div></div></section>
+<section id="p4"><div class="wrap"><div class="section-head"><div><div class="kicker">Pilot proposal</div><h2>We chose P4 for the pilot</h2></div><p>We chose P4 as the pilot because your campaigns have the right level of real complexity. We would like to offer Atlas to you first, use it on real briefs together, and improve the chatbot with your feedback before it goes fully live.</p></div><div class="cards"><article class="card blue"><div class="icon">P4</div><h3>Your real campaign complexity</h3><p>Launches, claims, audiences and timing in one place.</p></article><article class="card"><div class="icon">CRM</div><h3>Cleaner handover</h3><p>You hand over a complete brief before execution starts.</p></article><article class="card"><div class="icon">AI</div><h3>Shape the future version</h3><p>Your feedback helps us improve Atlas before full launch.</p></article></div></div></section>
+<section id="next" class="how"><div class="wrap"><div class="section-head"><div><div class="kicker">Next steps</div><h2>Small pilot, clear learning, scalable standard</h2></div><p>We keep it practical and improve Atlas with you on real campaigns.</p></div><div class="timeline"><div class="tl"><span>1</span><h3>Agree scope</h3><p>Your campaigns and pilot users.</p></div><div class="tl"><span>2</span><h3>Run live</h3><p>Use Atlas on real briefs.</p></div><div class="tl"><span>3</span><h3>Collect feedback</h3><p>Your input and CRM feedback.</p></div><div class="tl"><span>4</span><h3>Refine</h3><p>Tune questions and output.</p></div><div class="tl"><span>5</span><h3>Scale</h3><p>Prepare full launch.</p></div></div></div></section>
+<section id="future"><div class="wrap"><div class="section-head"><div><div class="kicker">The bigger picture</div><h2>Atlas is just the beginning</h2></div><p>Every brief you create with Atlas becomes structured data. That is the foundation we need to build the next generation of CRM tools together with you.</p></div><div class="cards"><article class="card"><div class="icon">M</div><h3>Muse <span class="tag">Coming next</span></h3><p>Your content creation assistant. Drafts on brand copy from your structured brief in seconds.</p></article><article class="card"><div class="icon">O</div><h3>Oracle <span class="tag">On the roadmap</span></h3><p>Your reporting partner. Turns campaign data into clear insights and answers you can actually use.</p></article><article class="card"><div class="icon">P</div><h3>Propensity model <span class="tag">Under development with BI</span></h3><p>Better targeting based on real customer behavior and likelihood to act.</p></article></div><div class="human-box" style="margin-top:22px"><div class="pills"><span class="pill">One growing AI CRM family</span><span class="pill">Built on real campaign data</span><span class="pill">Designed with you, not for you</span><span class="pill">Smarter with every brief</span></div></div></div></section>
+<section class="final"><div class="wrap final-box"><div><h2>Less briefing chaos, more CRM impact</h2><p>Atlas is not another template. It is a better entry point into CRM work, designed to make briefing easier for you and execution clearer for CRM.</p></div><a class="btn" href="https://m365.cloud.microsoft/chat/?titleId=T_b9205cd4-3a7c-7462-895e-100543135098&source=embedded-builder" target="_blank" rel="noopener noreferrer">Show me Atlas</a></div></section>
+</main><footer><div class="wrap foot"><div>Atlas &middot; CRM Brief Engine</div><div>Internal concept &middot; Human in the loop by design</div></div></footer>
+</body></html>
